@@ -15,6 +15,9 @@ if (LINE.length < 1 || LINE.length > 200) {
 if (/\n/.test(LINE)) {
   throw new Error("entry must be a single line");
 }
+if (/[\x00-\x1F\x7F]/.test(LINE)) {
+  throw new Error("entry must be plain printable text (no control characters)");
+}
 if (LINE !== LINE.trim()) {
   throw new Error("entry must not start or end with whitespace");
 }
